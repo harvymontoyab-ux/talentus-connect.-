@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Talentus Connect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      margin: 0;
+    }
+    .container {
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+    }
+    .post {
+      background: #1e293b;
+      margin: 10px auto;
+      padding: 10px;
+      width: 300px;
+      border-radius: 10px;
+    }
+    #feed {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="login">
+  <h1>Talentus Connect 🎓</h1>
+  <p>Solo estudiantes de Talentus School</p>
+  <input type="text" id="email" placeholder="Correo del colegio">
+  <br>
+  <button onclick="login()">Ingresar</button>
+</div>
+
+<div class="container" id="app" style="display:none;">
+  <h2>Bienvenido a Talentus Connect</h2>
+  <p id="user"></p>
+
+  <input type="text" id="postInput" placeholder="¿Qué estás pensando?">
+  <button onclick="addPost()">Publicar</button>
+
+  <div id="feed"></div>
+
+  <button onclick="logout()">Salir</button>
+</div>
+
+<script>
+  let currentUser = "";
+
+  function login() {
+    const email = document.getElementById("email").value;
+
+    // Simulación de validación del colegio
+    if (email.endsWith("@talentus.edu")) {
+      currentUser = email;
+      document.getElementById("login").style.display = "none";
+      document.getElementById("app").style.display = "block";
+      document.getElementById("user").innerText = "Conectado como: " + email;
+    } else {
+      alert("Solo correos de Talentus School (@talentus.edu)");
+    }
+  }
+
+  function addPost() {
+    const text = document.getElementById("postInput").value;
+    if (text === "") return;
+
+    const post = document.createElement("div");
+    post.className = "post";
+    post.innerHTML = "<b>" + currentUser + "</b><br>" + text;
+
+    document.getElementById("feed").prepend(post);
+    document.getElementById("postInput").value = "";
+  }
+
+  function logout() {
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
